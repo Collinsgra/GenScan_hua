@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - GenScanner</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Privacy Policy for GenScanner mobile application by Koch Tech. Read about how we secure your data, use camera/photo access, and integrate third-party services.">
+  <meta name="author" content="Koch Tech">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styling -->
+  <style>
+    /* ── DESIGN SYSTEM & TOKENS ────────────────────────────────────────── */
+    :root {
+      /* Colors: Light Mode */
+      --primary-indigo: #4f46e5;
+      --primary-purple: #9333ea;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --warning-amber: #d97706;
+      
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(226, 232, 240, 0.8);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-highlight: #1e1b4b;
+      --nav-active: #4f46e5;
+      --nav-bg: rgba(255, 255, 255, 0.7);
+      
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 8px -1px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+      --glass-blur: blur(12px);
+      
+      --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: all 0.15s ease;
+    }
+
+    [data-theme="dark"] {
+      /* Colors: Dark Mode */
+      --bg-gradient: linear-gradient(135deg, #09090b 0%, #18181b 100%);
+      --card-bg: rgba(24, 24, 27, 0.75);
+      --card-border: rgba(39, 39, 42, 0.6);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-highlight: #e4e4e7;
+      --nav-active: #a78bfa;
+      --nav-bg: rgba(24, 24, 27, 0.6);
+      
+      --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 8px -1px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ── BASE STYLES ───────────────────────────────────────────────────── */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: var(--transition-normal);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gradient Background Accents */
+    .bg-blobs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.12;
+      transition: var(--transition-normal);
+    }
+
+    [data-theme="dark"] .blob {
+      opacity: 0.08;
+    }
+
+    .blob-1 {
+      top: -10%;
+      right: -10%;
+      width: 45vw;
+      height: 45vw;
+      background: var(--primary-indigo);
+    }
+
+    .blob-2 {
+      bottom: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: var(--primary-purple);
+    }
+
+    /* ── NAVBAR ────────────────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--card-border);
+      transition: var(--transition-normal);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary-indigo) 0%, var(--primary-purple) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      background: linear-gradient(to right, var(--primary-indigo), var(--primary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Mode Toggler */
+    .theme-toggle-btn {
+      background: var(--card-border);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition-normal);
+      outline: none;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.05);
+      background: var(--nav-active);
+      color: white;
+    }
+
+    .theme-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .theme-toggle-btn .sun-icon { display: none; }
+    .theme-toggle-btn .moon-icon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .sun-icon { display: block; }
+    [data-theme="dark"] .theme-toggle-btn .moon-icon { display: none; }
+
+    /* Print Button */
+    .btn-print {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid var(--primary-indigo);
+      color: var(--primary-indigo);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition-normal);
+      outline: none;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-indigo);
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    [data-theme="dark"] .btn-print {
+      border-color: var(--nav-active);
+      color: var(--nav-active);
+    }
+
+    [data-theme="dark"] .btn-print:hover {
+      background: var(--nav-active);
+      color: #09090b;
+    }
+
+    /* ── HERO BANNER ───────────────────────────────────────────────────── */
+    .hero {
+      max-width: 1200px;
+      margin: 40px auto 20px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary-indigo) 0%, var(--primary-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 16px auto;
+      font-weight: 400;
+    }
+
+    .policy-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: var(--glass-blur);
+    }
+
+    .meta-tag {
+      color: var(--primary-indigo);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .meta-tag {
+      color: var(--nav-active);
+    }
+
+    /* ── SEARCH & TL;DR SUMMARY ────────────────────────────────────────── */
+    .search-tldr-section {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+
+    /* Search Bar Wrapper */
+    .search-wrapper {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto 30px auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 20px 16px 54px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      outline: none;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-normal);
+      backdrop-filter: var(--glass-blur);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-indigo);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15), var(--shadow-lg);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Clear Search Button */
+    .clear-search-btn {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-search-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Interactive TL;DR Panel */
+    .tldr-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: var(--glass-blur);
+      transition: var(--transition-normal);
+    }
+
+    .tldr-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .tldr-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tldr-title svg {
+      color: var(--accent-emerald);
+      width: 22px;
+      height: 22px;
+    }
+
+    .tldr-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #10b981;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* TL;DR Quick Summary Cards Grid */
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .tldr-card {
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 14px;
+      padding: 18px;
+      transition: var(--transition-normal);
+      display: flex;
+      gap: 14px;
+    }
+
+    [data-theme="dark"] .tldr-card {
+      background: rgba(25, 25, 25, 0.3);
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .tldr-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--card-border);
+      background: var(--card-bg);
+    }
+
+    .tldr-icon-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tldr-icon-wrapper.indigo { background: rgba(79, 70, 229, 0.1); color: var(--primary-indigo); }
+    .tldr-icon-wrapper.cyan { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
+    .tldr-icon-wrapper.emerald { background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); }
+    .tldr-icon-wrapper.amber { background: rgba(217, 119, 6, 0.1); color: var(--warning-amber); }
+
+    [data-theme="dark"] .tldr-icon-wrapper.indigo { background: rgba(167, 139, 250, 0.15); color: var(--nav-active); }
+
+    .tldr-card-content h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .tldr-card-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── LAYOUT CONTENT AREA ───────────────────────────────────────────── */
+    .layout-container {
+      max-width: 1200px;
+      margin: 0 auto 80px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+    }
+
+    /* ── STICKY SIDEBAR NAVIGATION ────────────────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      padding-right: 12px;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: var(--card-border);
+      border-radius: 4px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      transition: var(--transition-fast);
+      background: transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    [data-theme="dark"] .nav-link:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-link.active {
+      color: var(--nav-active);
+      font-weight: 600;
+      background: rgba(79, 70, 229, 0.05);
+      border-left-color: var(--primary-indigo);
+    }
+
+    [data-theme="dark"] .nav-link.active {
+      background: rgba(167, 139, 250, 0.08);
+      border-left-color: var(--nav-active);
+    }
+
+    .nav-link-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    /* ── POLICY CONTENT SECTIONS ───────────────────────────────────────── */
+    .policy-content {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: var(--glass-blur);
+      transition: var(--transition-normal);
+    }
+
+    /* Search highlight styling */
+    mark {
+      background: rgba(245, 158, 11, 0.3);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+      border-bottom: 1px solid #d97706;
+    }
+
+    .policy-section {
+      scroll-margin-top: 100px;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--card-border);
+      transition: var(--transition-normal);
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-main);
+    }
+
+    .section-icon {
+      color: var(--primary-indigo);
+      display: flex;
+      align-items: center;
+    }
+
+    [data-theme="dark"] .section-icon {
+      color: var(--nav-active);
+    }
+
+    .policy-section p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .policy-section p strong {
+      color: var(--text-main);
+    }
+
+    /* Bullet List Design */
+    .bullet-list {
+      list-style: none;
+      margin-left: 4px;
+      margin-bottom: 18px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-indigo);
+    }
+
+    [data-theme="dark"] .bullet-list li::before {
+      background: var(--nav-active);
+    }
+
+    .bullet-list li strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Mini Grid Cards for Internal Sections */
+    .permission-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .perm-card {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 12px;
+      padding: 18px;
+      transition: var(--transition-normal);
+    }
+
+    [data-theme="dark"] .perm-card {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .perm-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .perm-card-header svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary-indigo);
+    }
+
+    [data-theme="dark"] .perm-card-header svg {
+      color: var(--nav-active);
+    }
+
+    .perm-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* Third party links styling */
+    .third-party-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(79, 70, 229, 0.05);
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      color: var(--primary-indigo);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 20px;
+      transition: var(--transition-normal);
+    }
+
+    .service-link:hover {
+      background: var(--primary-indigo);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .service-link {
+      background: rgba(167, 139, 250, 0.08);
+      border-color: rgba(167, 139, 250, 0.15);
+      color: var(--nav-active);
+    }
+
+    [data-theme="dark"] .service-link:hover {
+      background: var(--nav-active);
+      color: #09090b;
+    }
+
+    /* Contact Details Box */
+    .contact-box {
+      background: rgba(79, 70, 229, 0.03);
+      border: 1.5px dashed rgba(79, 70, 229, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    [data-theme="dark"] .contact-box {
+      background: rgba(167, 139, 250, 0.02);
+      border-color: rgba(167, 139, 250, 0.15);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .contact-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-row svg {
+      color: var(--primary-indigo);
+      width: 18px;
+      height: 18px;
+    }
+
+    [data-theme="dark"] .contact-row svg {
+      color: var(--nav-active);
+    }
+
+    .contact-row a {
+      color: var(--primary-indigo);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition-fast);
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    [data-theme="dark"] .contact-row a {
+      color: var(--nav-active);
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--card-border);
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      padding: 40px 24px;
+      text-align: center;
+      transition: var(--transition-normal);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .footer-logo .logo-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .footer-logo .logo-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-logo .logo-text {
+      font-size: 1.1rem;
+    }
+
+    .footer-copyright {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ── RESPONSIVE RESPONSIVENESS ─────────────────────────────────────── */
+    @media (max-width: 992px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .sidebar {
+        display: none; /* Hide sidebar on mobile in favor of standard single column */
+      }
+      .policy-content {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        padding: 12px 16px;
+      }
+      .hero {
+        margin: 24px auto 16px auto;
+        padding: 0 16px;
+      }
+      .hero-title {
+        font-size: 1.85rem;
+      }
+      .search-tldr-section {
+        margin: 20px auto;
+        padding: 0 16px;
+      }
+      .search-input {
+        padding: 12px 16px 12px 46px;
+        font-size: 0.95rem;
+      }
+      .search-icon {
+        left: 14px;
+      }
+      .tldr-container {
+        padding: 16px;
+      }
+      .tldr-grid {
+        grid-template-columns: 1fr;
+      }
+      .layout-container {
+        padding: 0 16px;
+        margin-bottom: 40px;
+      }
+      .policy-content {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+      .section-title {
+        font-size: 1.25rem;
+      }
+      .permission-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── PRINT VIEW STYLES ────────────────────────────────────────────── */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+      }
+      header, .bg-blobs, .search-tldr-section, .sidebar, footer, .theme-toggle-btn, .btn-print {
+        display: none !important;
+      }
+      .layout-container {
+        grid-template-columns: 1fr !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .policy-content {
+        border: none !important;
+        box-shadow: none !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+      .policy-section {
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #ccc;
+      }
+      a {
+        text-decoration: underline;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Decorative Shapes -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-area" title="GenScanner Privacy Hub">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M7 7h.01M17 7h.01M17 17h.01M7 17h.01"></path>
+          </svg>
+        </div>
+        <div class="logo-text">Gen<span>Scanner</span></div>
+      </a>
+      
+      <div class="nav-controls">
+        <button class="btn-print" onclick="window.print()" title="Print this policy or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print Policy
+        </button>
+        
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1 class="hero-title">Privacy <span>Policy</span></h1>
+    <p class="hero-subtitle">Transparent details about how GenScanner operates, what permissions we require, and how we protect your privacy.</p>
+    <div class="policy-meta">
+      <span class="meta-tag">Koch Tech</span>
+      <span>•</span>
+      <span>Last Updated: May 30, 2026</span>
+    </div>
+  </section>
+
+  <!-- SEARCH & TL;DR QUICK PANEL -->
+  <section class="search-tldr-section">
+    <div class="search-wrapper">
+      <div class="search-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <input type="text" id="policySearchInput" class="search-input" placeholder="Search the privacy policy (e.g. 'ads', 'camera', 'storage')..." aria-label="Search policy">
+      <button id="clearSearchBtn" class="clear-search-btn" title="Clear search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- TL;DR Highlights -->
+    <div class="tldr-container">
+      <div class="tldr-header">
+        <div class="tldr-title">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 11 11 13 15 9"></polyline>
+          </svg>
+          GenScanner Privacy Quick Summary
+        </div>
+        <span class="tldr-badge">TL;DR Overview</span>
+      </div>
+      
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <div class="tldr-icon-wrapper indigo">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <div class="tldr-card-content">
+            <h4>Local Scanning</h4>
+            <p>Your camera feed is processed in real-time on your device. We never upload or save your scans or images.</p>
+          </div>
+        </div>
+
+        <div class="tldr-card">
+          <div class="tldr-icon-wrapper cyan">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="tldr-card-content">
+            <h4>No Servers</h4>
+            <p>Scan history, preferences, and generated codes remain in your local app storage. We have no access to them.</p>
+          </div>
+        </div>
+
+        <div class="tldr-card">
+          <div class="tldr-icon-wrapper emerald">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div class="tldr-card-content">
+            <h4>Third-Party Ads</h4>
+            <p>We show ads via Huawei Ads, which may collect device information for personalized ad delivery.</p>
+          </div>
+        </div>
+
+        <div class="tldr-card">
+          <div class="tldr-icon-wrapper amber">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+            </svg>
+          </div>
+          <div class="tldr-card-content">
+            <h4>Secure Payments</h4>
+            <p>Subscribing to Premium is handled via Huawei IAP or Apple App Store. We do not store card details.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT LAYOUT -->
+  <main class="layout-container">
+    
+    <!-- SIDEBAR TABLE OF CONTENTS -->
+    <aside class="sidebar">
+      <ul class="nav-list">
+        <li><a href="#introduction" class="nav-link active"><span class="nav-link-num">01.</span> Introduction</a></li>
+        <li><a href="#information-we-collect" class="nav-link"><span class="nav-link-num">02.</span> Info We Collect</a></li>
+        <li><a href="#third-party-services" class="nav-link"><span class="nav-link-num">03.</span> Third Parties</a></li>
+        <li><a href="#how-we-use-information" class="nav-link"><span class="nav-link-num">04.</span> Usage of Info</a></li>
+        <li><a href="#data-sharing" class="nav-link"><span class="nav-link-num">05.</span> Data Sharing</a></li>
+        <li><a href="#data-security" class="nav-link"><span class="nav-link-num">06.</span> Security</a></li>
+        <li><a href="#childrens-privacy" class="nav-link"><span class="nav-link-num">07.</span> Children's Privacy</a></li>
+        <li><a href="#changes-policy" class="nav-link"><span class="nav-link-num">08.</span> Policy Updates</a></li>
+        <li><a href="#contact-us" class="nav-link"><span class="nav-link-num">09.</span> Contact Us</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN PRIVACY CONTENT -->
+    <article class="policy-content" id="policyTextContent">
+      
+      <!-- Section 1: Introduction -->
+      <section id="introduction" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          1. Introduction
+        </h2>
+        <p>Koch Tech ("we," "our," or "us") operates the <strong>GenScanner</strong> mobile application (the "App"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App.</p>
+        <p>Please read this Privacy Policy carefully. If you do not agree with the terms of this Privacy Policy, please do not access or use the App.</p>
+      </section>
+
+      <!-- Section 2: Info We Collect -->
+      <section id="information-we-collect" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          2. Information We Collect
+        </h2>
+        <p>GenScanner operates largely offline, storing your information locally. The App collects information in the following ways:</p>
+        
+        <div class="permission-cards">
+          <div class="perm-card">
+            <div class="perm-card-header">
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              Camera & Scan Data
+            </div>
+            <p>GenScanner uses your camera to scan QR codes and barcodes. Visual recognition occurs inside your device. No camera feed is ever uploaded to external servers.</p>
+          </div>
+
+          <div class="perm-card">
+            <div class="perm-card-header">
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              Photo Library / Gallery
+            </div>
+            <p>If you upload an existing image from your device gallery to decode a barcode, it is analyzed strictly on-device. Your photo albums remain private.</p>
+          </div>
+        </div>
+
+        <ul class="bullet-list">
+          <li><strong>Local History & Favorites:</strong> Your scan history, created QR codes, and dashboard stats are saved locally on your device using built-in file systems. Deleting the App clears this history permanently.</li>
+          <li><strong>Custom Styles & Preferences:</strong> The layouts, favorite colors, dark mode selections, and toggles are stored locally on your device memory.</li>
+          <li><strong>Crash Logs & Performance Data:</strong> Local logs may be written when errors occur. These diagnostics stay on your device unless you manually submit them to our customer support.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Third Party Services -->
+      <section id="third-party-services" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </span>
+          3. Third-Party Services & Monetization
+        </h2>
+        <p>To support app maintenance and serve premium features, we rely on secure external SDKs. These third parties collect device identifier information governed by their policies:</p>
+        
+        <ul class="bullet-list">
+          <li><strong>Advertising (Huawei Ads):</strong> We display ads via Huawei Ads Kit. Huawei may process device information such as device ID, IP address, device model, and general location data to deliver and measure ads. You can manage ad preferences in your device settings.</li>
+          <li><strong>In-App Purchases & Billing:</strong> If you select our Ad-Free Premium Plan, your transactions are finalized directly by Huawei IAP or Apple App Store Billing. We never collect or handle credit card details.</li>
+        </ul>
+
+        <div class="third-party-links">
+          <a href="https://consumer.huawei.com/en/legal/privacy/" target="_blank" rel="noopener noreferrer" class="service-link">
+            Huawei Privacy Policy
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 4: How We Use Info -->
+      <section id="how-we-use-information" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </span>
+          4. How We Use Your Information
+        </h2>
+        <p>Because the core scanning features run locally on your hardware, we do not compile or utilize your scan content. Information collected is used to:</p>
+        <ul class="bullet-list">
+          <li>Fulfill basic QR and barcode reader requests.</li>
+          <li>Deliver relevant banner and interstitial ads (unless Premium is purchased).</li>
+          <li>Authenticate and unlock purchases across your device instances.</li>
+          <li>Investigate hardware errors and debug application freezes.</li>
+        </ul>
+      </section>
+
+      <!-- Section 5: Data Sharing -->
+      <section id="data-sharing" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </span>
+          5. Disclosure & Sharing of Your Data
+        </h2>
+        <p>We do not sell, barter, or distribute your private search histories to marketing brokers. We may share anonymized device diagnostics in the following scenarios:</p>
+        <ul class="bullet-list">
+          <li><strong>Compliance with Law:</strong> When requested to comply with binding court warrants, subpoena requests, or security regulations.</li>
+          <li><strong>Ad Partners:</strong> General device identifiers are shared with Huawei Ads to coordinate mobile ad distribution.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6: Security -->
+      <section id="data-security" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          6. Security of Your Data
+        </h2>
+        <p>Protecting user privacy is our core focus. Because your barcode scanning history remains in local database files, the safety of your information depends on your individual device security. We strongly suggest configuring lock screens (biometrics, fingerprint, passcode) to limit local snooping.</p>
+        <p>When communicating with external servers (for instance, to fetch ad formats or check billing status), we utilize industry-standard Transport Layer Security (HTTPS) to encrypt connections and block traffic eavesdropping.</p>
+      </section>
+
+      <!-- Section 7: Children's Privacy -->
+      <section id="childrens-privacy" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          7. Children's Privacy
+        </h2>
+        <p>GenScanner does not knowingly target or request information from minor children under 13. If we discover that any personal info of a minor child under 13 was compiled without verified parent permission, we will take immediate steps to discard it. If you suspect your child has shared credentials, please reach out to us at <a href="mailto:privacy@kochtech.com">privacy@kochtech.com</a>.</p>
+      </section>
+
+      <!-- Section 8: Changes -->
+      <section id="changes-policy" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </span>
+          8. Changes to This Privacy Policy
+        </h2>
+        <p>We may update this Privacy Policy from time to time to align with legal mandates or product upgrades. The date of release is noted via the "Last Updated" text at the top of this page. We encourage you to check this page periodically to remain informed of updates.</p>
+      </section>
+
+      <!-- Section 9: Contact -->
+      <section id="contact-us" class="policy-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          9. Contact Us
+        </h2>
+        <p>If you have any questions, feedback, or concerns regarding this policy, please reach out to Koch Tech directly:</p>
+        
+        <div class="contact-box">
+          <div class="contact-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Email: <a href="mailto:koch.tech.apps@gmail.com">koch.tech.apps@gmail.com</a></span>
+          </div>
+          <div class="contact-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            <span>Dev: Koch Tech</span>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <a href="#" class="footer-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M7 7h.01M17 7h.01M17 17h.01M7 17h.01"></path>
+          </svg>
+        </div>
+        <div class="logo-text">Gen<span>Scanner</span></div>
+      </a>
+      <p class="footer-copyright">© 2026 GenScanner · Developed by Koch Tech. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ── DARK/LIGHT THEME CONTROLLER ────────────────────────────────────
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const savedTheme = localStorage.getItem('theme') || 
+                       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // ── SCROLL SPY MECHANISM ───────────────────────────────────────────
+    const sections = document.querySelectorAll('.policy-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav() {
+      let currentSectionId = '';
+      const scrollPosition = window.scrollY + 120;
+
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPosition >= top && scrollPosition < top + height) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+
+      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 10) {
+        currentSectionId = sections[sections.length - 1].getAttribute('id');
+      }
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (currentSectionId && link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    window.addEventListener('load', updateActiveNav);
+
+    // ── REALTIME SEARCH ENGINE ────────────────────────────────────────
+    const searchInput = document.getElementById('policySearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const policyTextContent = document.getElementById('policyTextContent');
+    const originalContent = policyTextContent.innerHTML;
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function searchPolicy(query) {
+      if (!query) {
+        resetSearch();
+        return;
+      }
+
+      clearSearchBtn.style.display = 'block';
+      policyTextContent.innerHTML = originalContent;
+
+      const escapedQuery = escapeRegExp(query);
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      
+      const walker = document.createTreeWalker(
+        policyTextContent,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode: function(node) {
+            const parentName = node.parentNode.tagName.toUpperCase();
+            if (parentName === 'SCRIPT' || parentName === 'STYLE' || parentName === 'MARK') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      const nodesToReplace = [];
+      let currentNode;
+      while (currentNode = walker.nextNode()) {
+        if (regex.test(currentNode.nodeValue)) {
+          nodesToReplace.push(currentNode);
+        }
+      }
+
+      nodesToReplace.forEach(node => {
+        const text = node.nodeValue;
+        const tempSpan = document.createElement('span');
+        tempSpan.innerHTML = text.replace(regex, '<mark>$1</mark>');
+        while (tempSpan.firstChild) {
+          node.parentNode.insertBefore(tempSpan.firstChild, node);
+        }
+        node.parentNode.removeChild(node);
+      });
+
+      sections.forEach(section => {
+        const hasMatch = section.querySelectorAll('mark').length > 0;
+        if (hasMatch) {
+          section.style.opacity = '1';
+          section.style.filter = 'none';
+        } else {
+          section.style.opacity = '0.35';
+          section.style.filter = 'grayscale(30%)';
+        }
+      });
+
+      const firstMatch = policyTextContent.querySelector('mark');
+      if (firstMatch) firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetSearch() {
+      searchInput.value = '';
+      clearSearchBtn.style.display = 'none';
+      policyTextContent.innerHTML = originalContent;
+      
+      sections.forEach(section => {
+        section.style.opacity = '1';
+        section.style.filter = 'none';
+      });
+      updateActiveNav();
+    }
+
+    searchInput.addEventListener('input', (e) => searchPolicy(e.target.value.trim()));
+    clearSearchBtn.addEventListener('click', resetSearch);
+  </script>
+</body>
+</html>
